@@ -1,0 +1,171 @@
+{
+  "name": "facieslog",
+  "task": "tabular-multiclass-classification",
+  "domain": "petroleum-geoscience",
+  "dataset": {
+    "name": "SEG 2016 Well Log Lithofacies (Council Grove gas reservoir, Kansas)",
+    "source": "https://raw.githubusercontent.com/seg/2016-ml-contest/master/facies_vectors.csv",
+    "rows": 4149,
+    "wells": 10,
+    "classes": 9,
+    "missing_pe_rows": 917
+  },
+  "model": {
+    "family": "CatBoostClassifier",
+    "ensemble": "10-fold Leave-One-Well-Out probability average",
+    "features": 60,
+    "raw_depth_excluded": true,
+    "postprocessing": "Per-well Gaussian depth smoothing (sigma=1.2)"
+  },
+  "validation": {
+    "scheme": "Leave-One-Well-Out (GroupKFold by Well Name)",
+    "metrics": {
+      "exact_accuracy": 0.5507,
+      "adjacent_accuracy": 0.9091,
+      "weighted_f1": 0.5325,
+      "macro_f1": 0.487,
+      "log_loss": 1.0976,
+      "runtime_seconds": 80.3,
+      "hardware": "NVIDIA Tesla T4 GPU",
+      "n_rows": 4149,
+      "n_wells": 10,
+      "n_features": 60
+    },
+    "per_well": [
+      {
+        "well": "ALEXANDER D",
+        "n_samples": 466,
+        "exact_accuracy": 0.6202,
+        "weighted_f1": 0.6167
+      },
+      {
+        "well": "CHURCHMAN BIBLE",
+        "n_samples": 404,
+        "exact_accuracy": 0.5099,
+        "weighted_f1": 0.4759
+      },
+      {
+        "well": "CROSS H CATTLE",
+        "n_samples": 501,
+        "exact_accuracy": 0.3792,
+        "weighted_f1": 0.3683
+      },
+      {
+        "well": "KIMZEY A",
+        "n_samples": 439,
+        "exact_accuracy": 0.5626,
+        "weighted_f1": 0.5262
+      },
+      {
+        "well": "LUKE G U",
+        "n_samples": 461,
+        "exact_accuracy": 0.6226,
+        "weighted_f1": 0.647
+      },
+      {
+        "well": "NEWBY",
+        "n_samples": 463,
+        "exact_accuracy": 0.5508,
+        "weighted_f1": 0.5454
+      },
+      {
+        "well": "NOLAN",
+        "n_samples": 415,
+        "exact_accuracy": 0.5205,
+        "weighted_f1": 0.5215
+      },
+      {
+        "well": "Recruit F9",
+        "n_samples": 80,
+        "exact_accuracy": 0.7125,
+        "weighted_f1": 0.8321
+      },
+      {
+        "well": "SHANKLE",
+        "n_samples": 449,
+        "exact_accuracy": 0.5256,
+        "weighted_f1": 0.5215
+      },
+      {
+        "well": "SHRIMPLIN",
+        "n_samples": 471,
+        "exact_accuracy": 0.62,
+        "weighted_f1": 0.5821
+      }
+    ],
+    "per_class": [
+      {
+        "code": "SS",
+        "name": "Sandstone",
+        "precision": 0.66,
+        "recall": 0.239,
+        "f1": 0.351,
+        "support": 268
+      },
+      {
+        "code": "CSiS",
+        "name": "Coarse Siltstone",
+        "precision": 0.572,
+        "recall": 0.711,
+        "f1": 0.634,
+        "support": 940
+      },
+      {
+        "code": "FSiS",
+        "name": "Fine Siltstone",
+        "precision": 0.613,
+        "recall": 0.596,
+        "f1": 0.605,
+        "support": 780
+      },
+      {
+        "code": "SiSH",
+        "name": "Marine Silt/Shale",
+        "precision": 0.555,
+        "recall": 0.594,
+        "f1": 0.574,
+        "support": 271
+      },
+      {
+        "code": "MS",
+        "name": "Mudstone Limestone",
+        "precision": 0.145,
+        "recall": 0.037,
+        "f1": 0.059,
+        "support": 296
+      },
+      {
+        "code": "WS",
+        "name": "Wackestone Limestone",
+        "precision": 0.432,
+        "recall": 0.562,
+        "f1": 0.488,
+        "support": 582
+      },
+      {
+        "code": "D",
+        "name": "Dolomite",
+        "precision": 0.466,
+        "recall": 0.39,
+        "f1": 0.425,
+        "support": 141
+      },
+      {
+        "code": "PS",
+        "name": "Packstone Limestone",
+        "precision": 0.577,
+        "recall": 0.621,
+        "f1": 0.598,
+        "support": 686
+      },
+      {
+        "code": "BS",
+        "name": "Bafflestone Limestone",
+        "precision": 0.73,
+        "recall": 0.584,
+        "f1": 0.649,
+        "support": 185
+      }
+    ]
+  }
+}
