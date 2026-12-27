@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {createEngine} from './engine.mjs';
+const e=createEngine(),nx=18,ny=16,nz=8,cfg={nx,ny,nz,candidates:18,neighbors:10},w=e.demoWells(nx,ny,nz),h=e.hardData(w,nx,ny,nz),ti=e.training(32,28,12,'meander');
+const a=e.simulate(cfg,ti,h,5).a,b=e.simulate(cfg,ti,h,5).a,c=e.simulate(cfg,ti,h,6).a;
+assert.deepEqual(a,b);assert.notDeepEqual(a,c);assert(a.every((v,i)=>v===0||v===1));assert(a.every((v,i)=>h[i]<0||v===h[i]));
+const p=e.connectivity(Uint8Array.from([1,0,0,1]),2,2,1,[]);assert.equal(p.sizes.length,2);assert.equal(p.largestFraction,.5);
+const q=e.connectivity(Uint8Array.from([1,1,0,1]),2,2,1,[]);assert.equal(q.sizes.length,1);assert.equal(q.largestFraction,1);
+assert.throws(()=>e.hardData([{name:'x',x:0,y:0,facies:[1,0]},{name:'y',x:0,y:0,facies:[0,0]}],2,2,2));
+const zero=e.connectivity(new Uint8Array(4),2,2,1,[]);assert.equal(zero.sand,0);assert.equal(zero.largestFraction,0);
+const t2={a:new Uint8Array(32*32).map((_,i)=>+(i%32<16)),nx:32,ny:32,nz:1};assert(e.simulate(cfg,t2,h,10).a.every((v,i)=>h[i]<0||v===h[i]));
+console.log('9 engine assertions passed (determinism, different seeds, binary facies, exact conditioning, 6-neighbor components, conflict, empty sand, 2D image mode).');
